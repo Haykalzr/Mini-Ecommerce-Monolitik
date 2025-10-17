@@ -1,0 +1,808 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Laravel API Documentation",
+        "description": "Dokumentasi API Laravel menggunakan Swagger",
+        "contact": {
+            "email": "support@example.com"
+        },
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/store_pelanggan": {
+            "post": {
+                "tags": [
+                    "Pelanggan"
+                ],
+                "summary": "Menambahkan pelanggan baru",
+                "description": "Endpoint ini digunakan untuk menambahkan data pelanggan baru ke dalam database.",
+                "operationId": "891bd63ec2c39132e7285d7ca4e8bddf",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nama_pelanggan",
+                                    "email",
+                                    "alamat"
+                                ],
+                                "properties": {
+                                    "nama_pelanggan": {
+                                        "type": "string",
+                                        "example": "Haykal Zufar"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "haykal@gmail.com"
+                                    },
+                                    "alamat": {
+                                        "type": "string",
+                                        "example": "Jl. Melati No. 25, Jakarta"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pelanggan berhasil ditambahkan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Pengguna berhasil ditambahkan"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Validasi gagal atau data tidak lengkap"
+                    }
+                }
+            }
+        },
+        "/api/select_pelanggan": {
+            "get": {
+                "tags": [
+                    "Pelanggan"
+                ],
+                "summary": "Menampilkan semua pelanggan",
+                "operationId": "a2c9cc4be708e2dcbb6f088092f032d8",
+                "responses": {
+                    "200": {
+                        "description": "Daftar pelanggan berhasil ditampilkan"
+                    }
+                }
+            }
+        },
+        "/api/show_pelanggan/{id}": {
+            "get": {
+                "tags": [
+                    "Pelanggan"
+                ],
+                "summary": "Menampilkan detail pelanggan berdasarkan ID",
+                "operationId": "42144c8bb7a97bb174a0c61ea05a1469",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID pelanggan",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data pelanggan ditemukan"
+                    },
+                    "404": {
+                        "description": "Pelanggan tidak ditemukan"
+                    }
+                }
+            }
+        },
+        "/api/show_pesanan_pelanggan/{id}": {
+            "get": {
+                "tags": [
+                    "Pelanggan"
+                ],
+                "summary": "Menampilkan semua pesanan dari pelanggan tertentu",
+                "operationId": "e87eac69d94c9561d3f35924d15a6fb0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id_pelanggan",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Pesanan pelanggan berhasil ditampilkan"
+                    },
+                    "404": {
+                        "description": "Tidak ada pesanan untuk pelanggan ini"
+                    }
+                }
+            }
+        },
+        "/api/update_pelanggan/{id}": {
+            "put": {
+                "tags": [
+                    "Pelanggan"
+                ],
+                "summary": "Memperbarui data pelanggan berdasarkan ID",
+                "operationId": "294cafe68d080be8afbfa3b5da78fdf4",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID pelanggan yang akan diperbarui",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 3
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nama_pelanggan",
+                                    "email",
+                                    "alamat"
+                                ],
+                                "properties": {
+                                    "nama_pelanggan": {
+                                        "type": "string",
+                                        "example": "Budi Santoso"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "budi@example.com"
+                                    },
+                                    "alamat": {
+                                        "type": "string",
+                                        "example": "Jl. Mawar No. 10, Surabaya"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Data pelanggan berhasil diperbarui"
+                    },
+                    "401": {
+                        "description": "Gagal memperbarui data pelanggan"
+                    }
+                }
+            }
+        },
+        "/api/delete_pelanggan/{id}": {
+            "delete": {
+                "tags": [
+                    "Pelanggan"
+                ],
+                "summary": "Menghapus data pelanggan berdasarkan ID",
+                "operationId": "c83341db81c2f0dba55258519c015f79",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID pelanggan yang akan dihapus",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 5
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Pelanggan berhasil dihapus"
+                    },
+                    "401": {
+                        "description": "Gagal menghapus pelanggan"
+                    }
+                }
+            }
+        },
+        "/api/store_pesanan": {
+            "post": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Tambah pesanan baru",
+                "description": "Membuat pesanan baru untuk pelanggan dan otomatis mengurangi stok produk.",
+                "operationId": "ad9fb53201ac081f9669026652962950",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "id_pelanggan",
+                                    "id_produk",
+                                    "jumlah",
+                                    "status_pesanan"
+                                ],
+                                "properties": {
+                                    "id_pelanggan": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "id_produk": {
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "jumlah": {
+                                        "type": "integer",
+                                        "example": 3
+                                    },
+                                    "status_pesanan": {
+                                        "type": "string",
+                                        "example": "Menunggu konfirmasi"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pesanan berhasil dibuat",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Pesanan berhasil dibuat"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Stok tidak mencukupi"
+                    },
+                    "401": {
+                        "description": "Validasi gagal atau pesanan gagal dibuat"
+                    }
+                }
+            }
+        },
+        "/api/select_pesanan": {
+            "get": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Ambil semua data pesanan",
+                "description": "Menampilkan seluruh daftar pesanan beserta nama pelanggan dan produk.",
+                "operationId": "93974454a6d136f149c9899acb2015f1",
+                "responses": {
+                    "200": {
+                        "description": "Data seluruh pesanan berhasil ditampilkan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Data seluruh pesanan berhasil ditampilkan"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "nama_pelanggan": {
+                                                        "type": "string",
+                                                        "example": "Andi"
+                                                    },
+                                                    "nama_produk": {
+                                                        "type": "string",
+                                                        "example": "Laptop ASUS ROG"
+                                                    },
+                                                    "jumlah": {
+                                                        "type": "integer",
+                                                        "example": 2
+                                                    },
+                                                    "total_harga": {
+                                                        "type": "integer",
+                                                        "example": 50000000
+                                                    },
+                                                    "status_pesanan": {
+                                                        "type": "string",
+                                                        "example": "Dikirim"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/show_pesanan/{id}": {
+            "get": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Ambil data pesanan berdasarkan ID",
+                "operationId": "85fcda7d14f105dd4eaaf20c0003c1fa",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID pesanan",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data pesanan berhasil ditemukan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berikut ini data pesanan terkait"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "nama_pelanggan": {
+                                                        "type": "string",
+                                                        "example": "Andi"
+                                                    },
+                                                    "nama_produk": {
+                                                        "type": "string",
+                                                        "example": "Laptop ASUS ROG"
+                                                    },
+                                                    "jumlah": {
+                                                        "type": "integer",
+                                                        "example": 2
+                                                    },
+                                                    "total_harga": {
+                                                        "type": "integer",
+                                                        "example": 50000000
+                                                    },
+                                                    "status_pesanan": {
+                                                        "type": "string",
+                                                        "example": "Dikirim"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Pesanan tidak ditemukan"
+                    }
+                }
+            }
+        },
+        "/api/update_pesanan/{id}": {
+            "put": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Update data pesanan",
+                "description": "Mengubah data pesanan, menghitung ulang total harga, dan menyesuaikan stok produk.",
+                "operationId": "4d8a49ddce574d294a3827be6e1dc394",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID pesanan yang ingin diubah",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 3
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "id_pelanggan",
+                                    "id_produk",
+                                    "jumlah",
+                                    "status_pesanan"
+                                ],
+                                "properties": {
+                                    "id_pelanggan": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "id_produk": {
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "jumlah": {
+                                        "type": "integer",
+                                        "example": 5
+                                    },
+                                    "status_pesanan": {
+                                        "type": "string",
+                                        "example": "Diproses"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pesanan berhasil diedit"
+                    },
+                    "400": {
+                        "description": "Stok tidak mencukupi"
+                    },
+                    "401": {
+                        "description": "Pesanan gagal diedit"
+                    }
+                }
+            }
+        },
+        "/api/delete_pesanan/{id}": {
+            "delete": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Hapus pesanan",
+                "description": "Menghapus data pesanan dan otomatis mengembalikan stok produk.",
+                "operationId": "ccf125ce4b9bf25b3c9c4f645f50731c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID pesanan yang akan dihapus",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 5
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data pesanan berhasil dihapus"
+                    },
+                    "401": {
+                        "description": "Data pesanan gagal dihapus"
+                    }
+                }
+            }
+        },
+        "/api/store_produk": {
+            "post": {
+                "tags": [
+                    "Produk"
+                ],
+                "summary": "Tambah produk baru",
+                "description": "Menambahkan produk baru ke database.",
+                "operationId": "8ecb6cb314860be6a61964c51ecf6071",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nama_produk",
+                                    "deskripsi",
+                                    "harga",
+                                    "stok"
+                                ],
+                                "properties": {
+                                    "nama_produk": {
+                                        "type": "string",
+                                        "example": "Laptop ASUS ROG"
+                                    },
+                                    "deskripsi": {
+                                        "type": "string",
+                                        "example": "Laptop gaming kelas atas"
+                                    },
+                                    "harga": {
+                                        "type": "number",
+                                        "example": 25000000
+                                    },
+                                    "stok": {
+                                        "type": "integer",
+                                        "example": 10
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Produk berhasil ditambahkan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Detail produk berhasil ditambahkan"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Produk gagal ditambahkan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Detail produk gagal ditambahkan"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/produk": {
+            "get": {
+                "tags": [
+                    "Produk"
+                ],
+                "summary": "Ambil semua produk",
+                "description": "Menampilkan seluruh data produk dari database.",
+                "operationId": "4c34073fe9da344e4b69eacfc7181c43",
+                "responses": {
+                    "200": {
+                        "description": "Data produk berhasil ditampilkan"
+                    }
+                }
+            }
+        },
+        "/api/show_produk/{id}": {
+            "get": {
+                "tags": [
+                    "Produk"
+                ],
+                "summary": "Tampilkan detail suatu produk",
+                "description": "Menampilkan satu produk berdasarkan ID.",
+                "operationId": "caa498aaaa90dfd11f41dd9b3a58278e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID Produk",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Produk ditemukan"
+                    },
+                    "404": {
+                        "description": "Produk tidak ditemukan"
+                    }
+                }
+            }
+        },
+        "/api/low_stock/{stok}": {
+            "get": {
+                "tags": [
+                    "Produk"
+                ],
+                "summary": "Cek produk berdasarkan stok",
+                "description": "Menampilkan produk dengan stok tertentu.",
+                "operationId": "48ff17bc53da21de1a5cd48b852376f5",
+                "parameters": [
+                    {
+                        "name": "stok",
+                        "in": "path",
+                        "description": "Nilai stok yang ingin dicari",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 5
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Produk ditemukan"
+                    },
+                    "404": {
+                        "description": "Produk tidak ditemukan"
+                    }
+                }
+            }
+        },
+        "/api/update_produk/{id}": {
+            "put": {
+                "tags": [
+                    "Produk"
+                ],
+                "summary": "Perbarui data produk",
+                "description": "Memperbarui data produk berdasarkan ID.",
+                "operationId": "eefe2c5b36b1327ee6c80752c306b71e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID Produk",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nama_produk",
+                                    "deskripsi",
+                                    "harga",
+                                    "stok"
+                                ],
+                                "properties": {
+                                    "nama_produk": {
+                                        "type": "string",
+                                        "example": "Monitor LG UltraWide"
+                                    },
+                                    "deskripsi": {
+                                        "type": "string",
+                                        "example": "Monitor lebar untuk desain grafis"
+                                    },
+                                    "harga": {
+                                        "type": "number",
+                                        "example": 3500000
+                                    },
+                                    "stok": {
+                                        "type": "integer",
+                                        "example": 12
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Produk berhasil diperbarui"
+                    },
+                    "401": {
+                        "description": "Validasi gagal"
+                    }
+                }
+            }
+        },
+        "/api/delete_produk/{id}": {
+            "delete": {
+                "tags": [
+                    "Produk"
+                ],
+                "summary": "Hapus produk",
+                "description": "Menghapus produk berdasarkan ID.",
+                "operationId": "538e943df3a9c1b12478347325b80643",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID Produk",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Produk berhasil dihapus"
+                    },
+                    "401": {
+                        "description": "Produk gagal dihapus"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Pelanggan",
+            "description": "Pelanggan"
+        },
+        {
+            "name": "Pesanan",
+            "description": "Pesanan"
+        },
+        {
+            "name": "Produk",
+            "description": "Produk"
+        }
+    ]
+}
